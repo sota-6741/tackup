@@ -1,6 +1,8 @@
+import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { expect, test } from "vitest";
 import { user } from "@/modules/auth/infrastructure/schema";
+import { post } from "@/modules/post/infrastructure/schema";
 import { DatabaseError } from "@/shared/infrastructure/database-error";
 import { testDb } from "@/shared/testing/test-db";
 import { makeDrizzleBoardRepository } from "./drizzle-board-repository";
@@ -296,4 +298,75 @@ test("ない掲示板や、UUID でない ID を書き換えようとすると n
   expect(
     await repository.update({ id: "not-a-uuid", name: "x", isPublic: true }),
   ).toBeNull();
+});
+
+function postRow(boardId: string) {
+  const id = randomUUID();
+  return {
+    id,
+    publicId: id,
+    boardId,
+    title: "夏祭りのお知らせ",
+    originalKey: `boards/${boardId}/posts/${id}/original`,
+    originalContentType: "application/pdf" as const,
+    originalSize: 1,
+    thumbnailKey: `boards/${boardId}/posts/${id}/thumbnail`,
+    thumbnailSize: 1,
+    thumbnailWidth: 800,
+    thumbnailHeight: 800,
+    publishFrom: new Date("2026-10-01T00:00:00Z"),
+    expiresAt: null,
+    status: "removed" as const,
+  };
+}
+
+test("掲示板を消すと、メンバーと招待リンクも消える", async () => {
+  await insertUser("user-1");
+  const created = await repository.create({
+    name: "中野のボード",
+    isPublic: true,
+  });
+  await repository.addMember({
+    boardId: created.id,
+    userId: "user-1",
+    role: "admin",
+  });
+  await repository.addInviteToken({
+    boardId: created.id,
+    token: "token-delete",
+  });
+
+  await repository.delete(created.id);
+
+  expect(await repository.findById(created.id)).toBeNull();
+  expect(await repository.findMember(created.id, "user-1")).toBeNull();
+  expect(
+    await testDb
+      .select()
+      .from(inviteToken)
+      .where(eq(inviteToken.boardId, created.id)),
+  ).toEqual([]);
+});
+
+test("撤去済みの掲示物も、掲示物があるものとして数える", async () => {
+  const created = await repository.create({
+    name: "中野のボード",
+    isPublic: true,
+  });
+  expect(await repository.hasPosts(created.id)).toBe(false);
+
+  await testDb.insert(post).values(postRow(created.id));
+
+  expect(await repository.hasPosts(created.id)).toBe(true);
+});
+
+test("掲示物のある掲示板を消そうとすると、DB が止める", async () => {
+  const created = await repository.create({
+    name: "中野のボード",
+    isPublic: true,
+  });
+  await testDb.insert(post).values(postRow(created.id));
+
+  await expect(repository.delete(created.id)).rejects.toThrow(DatabaseError);
+  expect(await repository.findById(created.id)).not.toBeNull();
 });

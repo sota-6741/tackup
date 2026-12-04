@@ -4,12 +4,14 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   createBoard,
+  deleteBoard,
   getBoard,
   reissueInviteToken,
   updateBoardSettings,
 } from "@/di/board";
 import { getSession } from "@/modules/auth/presentation/session";
 import type { CreateBoardResult } from "@/modules/board/application/create-board";
+import type { DeleteBoardResult } from "@/modules/board/application/delete-board";
 import type { GetBoardResult } from "@/modules/board/application/get-board";
 import type { ReissueInviteTokenResult } from "@/modules/board/application/reissue-invite-token";
 import type { UpdateBoardSettingsResult } from "@/modules/board/application/update-board-settings";
@@ -224,4 +226,36 @@ export async function updateBoardSettingsAction(
     saved: true,
     values: { name: result.board.name, isPublic: result.board.isPublic },
   };
+}
+
+const DELETE_FAILED = "削除できませんでした。画面を読み込み直してください。";
+
+const DELETE_BOARD_ERROR_MESSAGES: Record<
+  ActionFailureReason<DeleteBoardResult>,
+  string
+> = {
+  invalid_input: DELETE_FAILED,
+  rate_limited: RATE_LIMITED_MESSAGE,
+  board_not_found: DELETE_FAILED,
+  forbidden: DELETE_FAILED,
+  board_has_posts: "掲示物（撤去済みを含む）がある掲示板は削除できません。",
+};
+
+/** 成功したら、所属するほかの掲示板へ振り分ける（/boards）。 */
+export async function deleteBoardAction(
+  boardId: unknown,
+): Promise<ActionResult> {
+  const session = await getSession();
+  if (!session) redirect("/sign-in");
+  if (typeof boardId !== "string") {
+    return { ok: false, error: DELETE_BOARD_ERROR_MESSAGES.invalid_input };
+  }
+
+  const result = await deleteBoard({ boardId, userId: session.user.id });
+  if (!result.ok) {
+    return { ok: false, error: DELETE_BOARD_ERROR_MESSAGES[result.reason] };
+  }
+
+  revalidatePath("/boards", "layout");
+  redirect("/boards");
 }

@@ -22,7 +22,7 @@ PR は 4 つに分ける（掲示板設定と再発行の修正 → 掲示板の
  getBoard（admin を確認）                          listMembers（admin を確認）
         ▼                                                ▼
  BoardSettingsForm ── updateBoardSettings          MemberList ── addMember（UserDirectory.findByEmail）
- DeleteBoardButton ── deleteBoard                             ├─ changeMemberRole
+ DeleteBoardSection ── deleteBoard                            ├─ changeMemberRole
                                                               └─ removeMember
 ```
 
@@ -47,6 +47,7 @@ unitOfWork.run:
 | 公開設定の変更 | 公開・非公開を切り替え、即時に反映する。招待リンクには触れない。非公開から公開に戻すと、前の招待リンクがまた使える | 要件 22 |
 | 名前と公開設定の保存 | 1 つのフォームで、まとめて保存する | どちらも掲示板の行の値で、失敗の種類も少ない |
 | 招待リンクの再発行の修正 | 掲示板の行をロックしてから、admin であることと公開掲示板であることを確かめる | 要件 37.9。今は確認がトランザクションの外にあり、ロックもしていない |
+| 掲示物があるかの確認 | board の Repository の `hasPosts` が、`post` テーブルを直接数える（board の infrastructure から post の schema を読む） | post の Repository を board の use case で使うと、post（`checkBoardAccess` を使う）と board がお互いの application に依存し合う。テーブルの読み取りを infrastructure に閉じ込めれば、依存は一方向（board の infrastructure → post の schema）で済む。同じトランザクションの中で、ロックのあとに確かめられる |
 | 掲示板の削除 | 掲示板の行をロックし、掲示物（撤去済み・下書きを含む）が 1 件でもあれば `board_has_posts` を返す。なければ掲示板を消す。メンバーと招待リンクは外部キーの `ON DELETE CASCADE` で消える | 要件 21。掲示物の登録も同じ行をロックするので、同時に登録されても掲示物のある掲示板は消えない。`Post` の外部キーの `ON DELETE RESTRICT` は、それでもすり抜けたときの最後の止め |
 | 削除の確認 | 確認のダイアログで、掲示板名を入力させてから消す | 元に戻せない。押し間違いを防ぐ |
 | 削除のあと | `/boards` へ移す。最後に開いた掲示板の Cookie が消えた掲示板を指していても、振り分け（`findLandingBoard`）が所属を確かめるので問題ない | 要件 38.9 |

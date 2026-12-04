@@ -2,6 +2,7 @@ import "server-only";
 import { rateLimiter } from "@/di/rate-limiter";
 import { makeCheckBoardAccess } from "@/modules/board/application/check-board-access";
 import { makeCreateBoard } from "@/modules/board/application/create-board";
+import { makeDeleteBoard } from "@/modules/board/application/delete-board";
 import { makeFindLandingBoard } from "@/modules/board/application/find-landing-board";
 import { makeGetBoard } from "@/modules/board/application/get-board";
 import { makeListMyBoards } from "@/modules/board/application/list-my-boards";
@@ -50,5 +51,10 @@ export const reissueInviteToken = withRateLimit(
 
 export const updateBoardSettings = withRateLimit(
   makeUpdateBoardSettings({ unitOfWork }),
+  writeLimit,
+);
+
+export const deleteBoard = withRateLimit(
+  makeDeleteBoard({ unitOfWork }),
   writeLimit,
 );
