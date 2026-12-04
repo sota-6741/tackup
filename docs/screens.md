@@ -468,7 +468,7 @@ src/app/boards/[boardId]/removals/page.tsx   [Server] getBoard・listRemovalTask
 
 ## S6 掲示板設定 `/boards/{boardId}/settings`
 
-要件 21・22・38.7・38.11。admin が掲示板名と公開設定を変える。メンバー向けレイアウト（サイドバー）の中に表示する。設計は [design/board-management.md](design/board-management.md)。
+要件 21・22・38.7・38.11。admin が掲示板名と公開設定を変え、掲示板を削除する。メンバー向けレイアウト（サイドバー）の中に表示する。設計は [design/board-management.md](design/board-management.md)。
 
 | 項目 | 内容 |
 | -- | -- |
@@ -479,12 +479,15 @@ src/app/boards/[boardId]/removals/page.tsx   [Server] getBoard・listRemovalTask
 | 保存する | `updateBoardSettingsAction`。成功したら「保存しました。」と出し、サイドバーと掲示板ボードの掲示板名も読み込み直させる。掲示板名の誤りは名前の欄に、そのほかの失敗（権限がなくなった、回数の制限など）はボタンの近くに出す |
 | 公開設定 | 即時に反映する。招待リンクには触れないので、非公開から公開に戻すと、前の招待リンクがまた使える |
 | 同時の操作 | 掲示板の行をロックしてから、admin であることを確かめる。メンバーのロール変更・削除も同じロックを取るので、確かめた直後に降格されても、保存は通らない |
+| 掲示板の削除 | 「掲示板を削除」→ 確認のダイアログで掲示板名を入力すると「削除する」を押せる → `deleteBoardAction`。成功したら `/boards` へ移す（所属する掲示板がなければ掲示板作成へ振り分けられる）。掲示物（撤去済み・下書きを含む）があれば「掲示物（撤去済みを含む）がある掲示板は削除できません。」と出す |
+| 削除と登録の同時の操作 | 削除も掲示物の登録も掲示板の行をロックするので、同時に起きても、掲示物のある掲示板は消えない。`Post` の外部キーの `ON DELETE RESTRICT` は、それでもすり抜けたときの最後の止め |
 
 ```
 src/app/boards/[boardId]/settings/page.tsx   [Server] getBoard。admin でなければ 404
-└ BoardSettingsForm                          [Client] modules/board/presentation
-  ├ BoardNameField                           掲示板作成と共通
-  └ BoardVisibilityField                     掲示板作成と共通
+├ BoardSettingsForm                          [Client] modules/board/presentation
+│ ├ BoardNameField                           掲示板作成と共通
+│ └ BoardVisibilityField                     掲示板作成と共通
+└ DeleteBoardSection                         [Client] 確認のダイアログ。deleteBoardAction
 ```
 
 ---

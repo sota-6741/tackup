@@ -28,6 +28,10 @@ export interface BoardRepository {
   create(data: CreateBoardData): Promise<Board>;
   /** 掲示板名と公開設定を書き換える。掲示板がなければ `null`。 */
   update(data: UpdateBoardData): Promise<Board | null>;
+  /** 掲示板を消す。メンバーと招待リンクも一緒に消える（外部キーの `ON DELETE CASCADE`）。掲示物があれば DB が止める（`ON DELETE RESTRICT`）ので、先に `hasPosts` で確かめる。 */
+  delete(boardId: string): Promise<void>;
+  /** 掲示物（撤去済み・下書きを含む）が 1 件でもあるか。 */
+  hasPosts(boardId: string): Promise<boolean>;
   addMember(data: AddMemberData): Promise<void>;
   addInviteToken(data: AddInviteTokenData): Promise<void>;
   findById(boardId: string): Promise<Board | null>;

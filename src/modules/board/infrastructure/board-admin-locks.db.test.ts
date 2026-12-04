@@ -4,8 +4,10 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { afterAll, expect, test } from "vitest";
 import { user } from "@/modules/auth/infrastructure/schema";
+import { makeDeleteBoard } from "@/modules/board/application/delete-board";
 import { makeReissueInviteToken } from "@/modules/board/application/reissue-invite-token";
 import { makeUpdateBoardSettings } from "@/modules/board/application/update-board-settings";
+import { post } from "@/modules/post/infrastructure/schema";
 import { makeDrizzleUnitOfWork } from "@/shared/infrastructure/drizzle-unit-of-work";
 import { TEST_DATABASE_URL, testDb } from "@/shared/testing/test-db";
 import { makeDrizzleBoardRepository } from "./drizzle-board-repository";
@@ -186,4 +188,40 @@ test("同時に 2 回再発行しても、有効な招待リンクは 1 つで�
       and(eq(inviteToken.boardId, boardId), isNull(inviteToken.revokedAt)),
     );
   expect(active).toHaveLength(1);
+});
+
+test("掲示物の登録と同時に削除しても、登録のあとの掲示物で確かめ、掲示板を消さない", async () => {
+  const { boardId } = await setup();
+  const deleteBoard = makeDeleteBoard({ unitOfWork });
+
+  const result = await whileLocked({
+    boardId,
+    // 掲示物の登録も、掲示板の行をロックしてから掲示物を足す（register-post.ts）。
+    change: async (tx) => {
+      await tx.insert(post).values({
+        id: "00000000-0000-4000-8000-000000000001",
+        publicId: "public-1",
+        boardId,
+        title: "夏祭りのお知らせ",
+        originalKey: "original",
+        originalContentType: "application/pdf",
+        originalSize: 1,
+        thumbnailKey: "thumbnail",
+        thumbnailSize: 1,
+        thumbnailWidth: 800,
+        thumbnailHeight: 800,
+        publishFrom: new Date("2026-10-01T00:00:00Z"),
+        expiresAt: null,
+        status: "published",
+      });
+    },
+    operation: () => deleteBoard({ boardId, userId: "admin-1" }),
+  });
+
+  expect(result).toEqual({ ok: false, reason: "board_has_posts" });
+  const [found] = await testDb
+    .select()
+    .from(board)
+    .where(eq(board.id, boardId));
+  expect(found).toBeDefined();
 });
