@@ -56,6 +56,7 @@
 | S4 | 掲示物登録（ステップ3では仮の画面） | `/boards/{boardId}/posts/new` | 画面 |
 | S1 | 掲示物詳細 | `/posts/{publicId}` | 画面 |
 | S3 | 撤去タスク | `/boards/{boardId}/removals` | 画面 |
+| S6 | 掲示板設定 | `/boards/{boardId}/settings` | 画面（admin のみ） |
 | S8 | 掲示物一覧 | `/boards/{boardId}/posts` | 画面 |
 | S8 | 掲示物の編集 | `/boards/{boardId}/posts/{publicId}/edit` | 画面 |
 | — | 404 | 該当なし | 画面 |
@@ -260,8 +261,9 @@ src/app/boards/new/page.tsx                  [Server] 見出しと CreateBoardFo
 | 導線 | 表示条件 | 追加するステップ |
 | -- | -- | -- |
 | 掲示物登録・撤去タスク・掲示物一覧 | メンバー | 4・7・8（追加済み） |
-| 招待リンクの表示・コピー | 公開掲示板 | 9 |
-| 招待リンクの再発行・掲示板設定・メンバー管理 | admin | 9 |
+| 招待リンクの表示・コピー・再発行 | 公開掲示板（再発行は admin） | 9（追加済み） |
+| 掲示板設定 | admin | 9（追加済み） |
+| メンバー管理 | admin | 9 |
 
 ステップ1では、まだ遷移先がない導線は表示しない。
 
@@ -460,6 +462,29 @@ src/app/boards/[boardId]/removals/page.tsx   [Server] getBoard・listRemovalTask
 └ RemovalTaskList                            modules/post/presentation
   ├ LocalDateTime                            [Client]
   └ RemovePostButton                         [Client] 確認のダイアログ。removePostAction
+```
+
+---
+
+## S6 掲示板設定 `/boards/{boardId}/settings`
+
+要件 21・22・38.7・38.11。admin が掲示板名と公開設定を変える。メンバー向けレイアウト（サイドバー）の中に表示する。設計は [design/board-management.md](design/board-management.md)。
+
+| 項目 | 内容 |
+| -- | -- |
+| データ | `getBoard({ boardId, userId })` |
+| 開ける人 | その掲示板の admin。poster・メンバーでない人には 404（管理の画面があることも知らせない） |
+| 見出し | 掲示板名（掲示板ボードへのリンク）と「掲示板設定」（`h1`） |
+| 入力項目 | 掲示板名と公開設定。掲示板作成と同じ部品（`BoardNameField`・`BoardVisibilityField`）で、今の値を入れて開く |
+| 保存する | `updateBoardSettingsAction`。成功したら「保存しました。」と出し、サイドバーと掲示板ボードの掲示板名も読み込み直させる。掲示板名の誤りは名前の欄に、そのほかの失敗（権限がなくなった、回数の制限など）はボタンの近くに出す |
+| 公開設定 | 即時に反映する。招待リンクには触れないので、非公開から公開に戻すと、前の招待リンクがまた使える |
+| 同時の操作 | 掲示板の行をロックしてから、admin であることを確かめる。メンバーのロール変更・削除も同じロックを取るので、確かめた直後に降格されても、保存は通らない |
+
+```
+src/app/boards/[boardId]/settings/page.tsx   [Server] getBoard。admin でなければ 404
+└ BoardSettingsForm                          [Client] modules/board/presentation
+  ├ BoardNameField                           掲示板作成と共通
+  └ BoardVisibilityField                     掲示板作成と共通
 ```
 
 ---

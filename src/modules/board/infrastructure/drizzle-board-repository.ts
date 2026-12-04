@@ -6,6 +6,7 @@ import type {
   AddMemberData,
   BoardRepository,
   CreateBoardData,
+  UpdateBoardData,
 } from "@/modules/board/domain/board-repository";
 import type { InviteToken } from "@/modules/board/domain/invite-token";
 import { withSafeDatabaseErrors } from "@/shared/infrastructure/database-error";
@@ -27,6 +28,20 @@ export function makeDrizzleBoardRepository(db: DbExecutor): BoardRepository {
   async function create(data: CreateBoardData): Promise<Board> {
     const [created] = await db.insert(board).values(data).returning();
     return created;
+  }
+
+  async function update({
+    id,
+    name,
+    isPublic,
+  }: UpdateBoardData): Promise<Board | null> {
+    if (!isUuid(id)) return null;
+    const [updated] = await db
+      .update(board)
+      .set({ name, isPublic })
+      .where(eq(board.id, id))
+      .returning();
+    return updated ?? null;
   }
 
   async function addMember(data: AddMemberData): Promise<void> {
@@ -114,6 +129,7 @@ export function makeDrizzleBoardRepository(db: DbExecutor): BoardRepository {
 
   return withSafeDatabaseErrors({
     create,
+    update,
     addMember,
     addInviteToken,
     findById,

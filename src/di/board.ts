@@ -6,6 +6,7 @@ import { makeFindLandingBoard } from "@/modules/board/application/find-landing-b
 import { makeGetBoard } from "@/modules/board/application/get-board";
 import { makeListMyBoards } from "@/modules/board/application/list-my-boards";
 import { makeReissueInviteToken } from "@/modules/board/application/reissue-invite-token";
+import { makeUpdateBoardSettings } from "@/modules/board/application/update-board-settings";
 import { makeDrizzleBoardRepository } from "@/modules/board/infrastructure/drizzle-board-repository";
 import { generateInviteToken } from "@/modules/board/infrastructure/generate-invite-token";
 import { WRITE_RATE_LIMIT, withRateLimit } from "@/shared/domain/rate-limiter";
@@ -41,9 +42,13 @@ export const getBoard = makeGetBoard({
 export const reissueInviteToken = withRateLimit(
   makeReissueInviteToken({
     unitOfWork,
-    checkBoardAccess,
     generateInviteToken,
     appBaseUrl,
   }),
+  writeLimit,
+);
+
+export const updateBoardSettings = withRateLimit(
+  makeUpdateBoardSettings({ unitOfWork }),
   writeLimit,
 );
