@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getBoard } from "@/di/board";
 import { listRemovalTasks } from "@/di/post";
-import { getSession } from "@/modules/auth/presentation/session";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 import { RemovalTaskList } from "@/modules/post/presentation/components/removal-task-list";
 
 export default async function RemovalTasksPage({

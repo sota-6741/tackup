@@ -3,6 +3,10 @@
 import { CheckIcon, CopyIcon, RefreshCwIcon } from "lucide-react";
 import { useEffect, useRef, useState, useTransition } from "react";
 import {
+  getCurrentInviteUrlAction,
+  reissueInviteTokenAction,
+} from "@/modules/board/presentation/actions/board-actions";
+import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -16,7 +20,6 @@ import {
 import { Button } from "@/shared/presentation/components/ui/button";
 import { Input } from "@/shared/presentation/components/ui/input";
 import { Label } from "@/shared/presentation/components/ui/label";
-import { getCurrentInviteUrlAction, reissueInviteTokenAction } from "./actions";
 
 const COPIED_DURATION_MS = 2000;
 

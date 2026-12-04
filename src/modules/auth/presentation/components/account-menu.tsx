@@ -2,6 +2,8 @@
 
 import { ChevronsUpDownIcon, LogOutIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { signOut } from "@/modules/auth/presentation/lib/auth-client";
+import { getInitial } from "@/modules/auth/presentation/utils/get-initial";
 import {
   Avatar,
   AvatarFallback,
@@ -19,8 +21,6 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/shared/presentation/components/ui/sidebar";
-import { signOut } from "./auth-client";
-import { getInitial } from "./get-initial";
 
 type AccountMenuProps = {
   name: string;

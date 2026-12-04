@@ -1,9 +1,11 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { deleteBoardAction } from "./actions";
+import { deleteBoardAction } from "@/modules/board/presentation/actions/board-actions";
 import { DeleteBoardSection } from "./delete-board-section";
 
-vi.mock("./actions", () => ({ deleteBoardAction: vi.fn() }));
+vi.mock("@/modules/board/presentation/actions/board-actions", () => ({
+  deleteBoardAction: vi.fn(),
+}));
 
 afterEach(() => {
   vi.mocked(deleteBoardAction).mockReset();

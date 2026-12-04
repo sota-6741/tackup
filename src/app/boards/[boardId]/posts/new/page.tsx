@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { getBoard } from "@/di/board";
-import { getSession } from "@/modules/auth/presentation/session";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 import { PostForm } from "@/modules/post/presentation/components/post-form";
 
 export default async function NewPostPage({

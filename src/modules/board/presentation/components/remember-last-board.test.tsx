@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { LAST_BOARD_COOKIE } from "./last-board-cookie";
+import { LAST_BOARD_COOKIE } from "@/modules/board/presentation/utils/last-board-cookie";
 import { RememberLastBoard } from "./remember-last-board";
 
 afterEach(() => {

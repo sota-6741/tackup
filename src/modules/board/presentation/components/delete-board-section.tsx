@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { deleteBoardAction } from "@/modules/board/presentation/actions/board-actions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,7 +16,6 @@ import {
 import { Button } from "@/shared/presentation/components/ui/button";
 import { Input } from "@/shared/presentation/components/ui/input";
 import { Label } from "@/shared/presentation/components/ui/label";
-import { deleteBoardAction } from "./actions";
 
 /** 削除は元に戻せないので、掲示板名を入力させてから消す。成功すると、所属するほかの掲示板へ移る。 */
 export function DeleteBoardSection({

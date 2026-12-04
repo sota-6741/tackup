@@ -1,9 +1,12 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { getCurrentInviteUrlAction, reissueInviteTokenAction } from "./actions";
+import {
+  getCurrentInviteUrlAction,
+  reissueInviteTokenAction,
+} from "@/modules/board/presentation/actions/board-actions";
 import { InviteLinkSection } from "./invite-link-section";
 
-vi.mock("./actions", () => ({
+vi.mock("@/modules/board/presentation/actions/board-actions", () => ({
   getCurrentInviteUrlAction: vi.fn(),
   reissueInviteTokenAction: vi.fn(),
 }));

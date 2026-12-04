@@ -1,5 +1,5 @@
+import { devSignInAction } from "@/modules/auth/presentation/actions/dev-sign-in-action";
 import { Button } from "@/shared/presentation/components/ui/button";
-import { devSignInAction } from "./dev-sign-in-action";
 
 export function DevSignInButton({ returnPath }: { returnPath: string }) {
   return (

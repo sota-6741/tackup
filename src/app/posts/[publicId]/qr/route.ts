@@ -1,5 +1,5 @@
 import { getPostQrCode } from "@/di/post";
-import { getSession } from "@/modules/auth/presentation/session";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 
 /** 掲示物詳細の URL の QR コード（SVG）。メンバーにだけ返す。 */
 export async function GET(

@@ -1,5 +1,5 @@
 import { LockIcon, PlusIcon } from "lucide-react";
-import { AccountMenu } from "@/modules/auth/presentation/account-menu";
+import { AccountMenu } from "@/modules/auth/presentation/components/account-menu";
 import type { Board } from "@/modules/board/domain/board";
 import {
   Sidebar,

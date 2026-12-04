@@ -30,12 +30,13 @@ src/shared/{domain,infrastructure,presentation}/ 機能をまたぐコード（s
 
 - 依存は内側に向かうだけ。`bun run lint` が dependency-cruiser（`.dependency-cruiser.cjs`）で確かめる。
 - presentation は infrastructure を import しない。use case は `@/di/*` から受け取る。
-- presentation の中は、役割でフォルダーを分ける（Bulletproof React と Next.js でよく使われる名前）。要るものだけ作る。
+- presentation の中は、役割でフォルダーを分ける（Bulletproof React と Next.js でよく使われる名前）。機能（`modules/<feature>/presentation`）と `shared/presentation` で同じ意味にする。要るものだけ作る。
   - `actions/`: Server Actions（`"use server"`）
-  - `components/`: コンポーネント（画面 1 枚分のものと、画面をまたいで使うもの）
+  - `components/`: コンポーネント（画面 1 枚分のものと、画面をまたいで使うもの）。shadcn/ui は `shared/presentation/components/ui`
   - `hooks/`: React のフック
-  - `lib/`: 設定を済ませたライブラリ（pdf.js など）
-  - `utils/`: 関数と文言（日時の変換、サムネイルの生成、アップロードなど）
+  - `lib/`: 設定を済ませた外部のライブラリ（pdf.js、better-auth のクライアント、shadcn/ui の `cn` など）
+  - `utils/`: 自前の関数・型・文言（日時の変換、サムネイルの生成、Server Action の戻り値の型など）
+- `src/app/` の `page.tsx` は、データを取り（セッションの確認・`@/di` の use case・`notFound()`・`redirect()`）、presentation の部品を並べる。状態を持たない骨組み（見出し・戻るリンク・余白）までは `page.tsx` に書いてよい。状態を持つものや、画面をまたいで使うものは presentation に置く。
 - `@/env` は infrastructure でだけ読む。
 - `src/di/` のファイルは先頭に `import "server-only"` を書く。Client Component から import するとビルドが失敗する。infrastructure には書かない（テスト・`scripts/`・CLI が Next.js の外で読み込むため）。
 - ブラウザでしか動かないモジュール（canvas・pdf.js など）は先頭に `import "client-only"` を書く。サーバー側から import するとビルドが失敗する。`"use client"` は Client Component の入口にだけ書く。

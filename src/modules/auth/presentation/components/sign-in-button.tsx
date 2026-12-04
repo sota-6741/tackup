@@ -1,7 +1,7 @@
 "use client";
 
+import { signIn } from "@/modules/auth/presentation/lib/auth-client";
 import { Button } from "@/shared/presentation/components/ui/button";
-import { signIn } from "./auth-client";
 
 /** `returnPath` は、ログイン後に移動する、このアプリの中のパス。 */
 export function SignInButton({ returnPath }: { returnPath: string }) {

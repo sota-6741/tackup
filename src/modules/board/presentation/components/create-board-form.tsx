@@ -1,8 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
+import {
+  type CreateBoardState,
+  createBoardAction,
+} from "@/modules/board/presentation/actions/board-actions";
 import { Button } from "@/shared/presentation/components/ui/button";
-import { type CreateBoardState, createBoardAction } from "./actions";
 import { BoardNameField, BoardVisibilityField } from "./board-fields";
 
 const initialState: CreateBoardState = {

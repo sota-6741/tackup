@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getEditablePost } from "@/di/post";
-import { getSession } from "@/modules/auth/presentation/session";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 import { EditPostForm } from "@/modules/post/presentation/components/edit-post-form";
 import { ReplaceOriginalForm } from "@/modules/post/presentation/components/replace-original-form";
 

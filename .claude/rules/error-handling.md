@@ -199,7 +199,7 @@ type BoardError = "not_found" | "already_member";
 type BoardError = { status: 404 } | { status: 409 };
 ```
 
-Next.js の `redirect()`・`notFound()` は内部で例外を投げる。`try` の中で呼ばない、または catch で握りつぶさない（`src/modules/board/presentation/actions.ts` のように `try` の外で呼ぶ）。
+Next.js の `redirect()`・`notFound()` は内部で例外を投げる。`try` の中で呼ばない、または catch で握りつぶさない（`src/modules/board/presentation/actions/board-actions.ts` のように `try` の外で呼ぶ）。
 
 ### Application（UseCase）
 
@@ -402,7 +402,7 @@ Either・Option・TaskEither・Effect System・汎用の Error Monad・複雑な
 
 ## 21. 既存コードを先に調べる
 
-新しく実装する前に、関連する既存コードを読む。同じ Module の UseCase、Repository の interface と実装、既存の Result の型と Server Action での文言の対応（例: `src/modules/board/application/create-board.ts`・`src/modules/board/presentation/actions.ts`）、Infrastructure のエラー（`src/shared/infrastructure/database-error.ts`）、`error.tsx`・`not-found.tsx`、検証処理、Server Action、テスト。
+新しく実装する前に、関連する既存コードを読む。同じ Module の UseCase、Repository の interface と実装、既存の Result の型と Server Action での文言の対応（例: `src/modules/board/application/create-board.ts`・`src/modules/board/presentation/actions/board-actions.ts`）、Infrastructure のエラー（`src/shared/infrastructure/database-error.ts`）、`error.tsx`・`not-found.tsx`、検証処理、Server Action、テスト。
 
 既存コードを読まずに新しいエラーのパターンを作らない。ただし既存コードが明らかにエラー情報を失っているなら、盲目的に真似せず、影響範囲を確かめたうえで直す。
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { LAST_BOARD_COOKIE } from "./last-board-cookie";
+import { LAST_BOARD_COOKIE } from "@/modules/board/presentation/utils/last-board-cookie";
 
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 

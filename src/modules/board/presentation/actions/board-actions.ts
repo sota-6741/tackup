@@ -9,7 +9,7 @@ import {
   reissueInviteToken,
   updateBoardSettings,
 } from "@/di/board";
-import { getSession } from "@/modules/auth/presentation/session";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 import type { CreateBoardResult } from "@/modules/board/application/create-board";
 import type { DeleteBoardResult } from "@/modules/board/application/delete-board";
 import type { GetBoardResult } from "@/modules/board/application/get-board";
@@ -20,8 +20,8 @@ import type { RateLimited } from "@/shared/domain/rate-limiter";
 import type {
   ActionFailureReason,
   ActionResult,
-} from "@/shared/presentation/lib/action-result";
-import { RATE_LIMITED_MESSAGE } from "@/shared/presentation/lib/messages";
+} from "@/shared/presentation/utils/action-result";
+import { RATE_LIMITED_MESSAGE } from "@/shared/presentation/utils/messages";
 
 export type CreateBoardState = {
   error: string | null;

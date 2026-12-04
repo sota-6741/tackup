@@ -1,4 +1,4 @@
-import { getSession } from "@/modules/auth/presentation/session";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 import { NotFoundMessage } from "@/shared/presentation/components/not-found-message";
 
 export default async function NotFound() {

@@ -1,9 +1,11 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
-import { updateBoardSettingsAction } from "./actions";
+import { updateBoardSettingsAction } from "@/modules/board/presentation/actions/board-actions";
 import { BoardSettingsForm } from "./board-settings-form";
 
-vi.mock("./actions", () => ({ updateBoardSettingsAction: vi.fn() }));
+vi.mock("@/modules/board/presentation/actions/board-actions", () => ({
+  updateBoardSettingsAction: vi.fn(),
+}));
 
 afterEach(() => {
   vi.mocked(updateBoardSettingsAction).mockReset();

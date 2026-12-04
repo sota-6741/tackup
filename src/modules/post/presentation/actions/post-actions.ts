@@ -11,7 +11,7 @@ import {
   replaceOriginal,
   updatePost,
 } from "@/di/post";
-import { getSession } from "@/modules/auth/presentation/session";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 import type { CreateReplacementUploadUrlsResult } from "@/modules/post/application/create-replacement-upload-urls";
 import type {
   CreateUploadUrlsResult,
@@ -27,8 +27,8 @@ import type { RateLimited } from "@/shared/domain/rate-limiter";
 import type {
   ActionFailureReason,
   ActionResult,
-} from "@/shared/presentation/lib/action-result";
-import { RATE_LIMITED_MESSAGE } from "@/shared/presentation/lib/messages";
+} from "@/shared/presentation/utils/action-result";
+import { RATE_LIMITED_MESSAGE } from "@/shared/presentation/utils/messages";
 
 const MAX_SIZE_MB = ORIGINAL_FILE_MAX_SIZE / 1024 / 1024;
 const UNEXPECTED_INPUT =

@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { BoardHeader } from "./board-header";
 
-vi.mock("./actions", () => ({ reissueInviteTokenAction: vi.fn() }));
+vi.mock("@/modules/board/presentation/actions/board-actions", () => ({
+  reissueInviteTokenAction: vi.fn(),
+}));
 
 const inviteUrl = "https://tackup.example.com/b/token-1";
 

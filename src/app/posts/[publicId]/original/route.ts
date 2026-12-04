@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getPostFileUrl } from "@/di/post";
 import { signInPath } from "@/modules/auth/domain/return-path";
-import { getSession } from "@/modules/auth/presentation/session";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 
 /** 原本を開く・保存する。見てよいかを確かめてから、その場で発行した署名付きの URL へ移動させる。 */
 export async function GET(

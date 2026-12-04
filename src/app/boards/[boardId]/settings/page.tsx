@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getBoard } from "@/di/board";
-import { getSession } from "@/modules/auth/presentation/session";
-import { BoardSettingsForm } from "@/modules/board/presentation/board-settings-form";
-import { DeleteBoardSection } from "@/modules/board/presentation/delete-board-section";
+import { getSession } from "@/modules/auth/presentation/utils/session";
+import { BoardSettingsForm } from "@/modules/board/presentation/components/board-settings-form";
+import { DeleteBoardSection } from "@/modules/board/presentation/components/delete-board-section";
 
 export default async function BoardSettingsPage({
   params,

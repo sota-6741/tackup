@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { findLandingBoard } from "@/di/board";
-import { getSession } from "@/modules/auth/presentation/session";
-import { LAST_BOARD_COOKIE } from "@/modules/board/presentation/last-board-cookie";
+import { getSession } from "@/modules/auth/presentation/utils/session";
+import { LAST_BOARD_COOKIE } from "@/modules/board/presentation/utils/last-board-cookie";
 
 export default async function BoardsPage() {
   const session = await getSession();

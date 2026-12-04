@@ -1,11 +1,11 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Button } from "@/shared/presentation/components/ui/button";
 import {
   type UpdateBoardSettingsState,
   updateBoardSettingsAction,
-} from "./actions";
+} from "@/modules/board/presentation/actions/board-actions";
+import { Button } from "@/shared/presentation/components/ui/button";
 import { BoardNameField, BoardVisibilityField } from "./board-fields";
 
 export function BoardSettingsForm({
