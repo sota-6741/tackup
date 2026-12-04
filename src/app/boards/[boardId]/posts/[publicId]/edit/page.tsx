@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getEditablePost } from "@/di/post";
-import { getSession } from "@/modules/auth/presentation/session";
-import { EditPostForm } from "@/modules/post/presentation/edit-post-form";
-import { ReplaceOriginalForm } from "@/modules/post/presentation/replace-original-form";
+import { getSession } from "@/modules/auth/presentation/utils/session";
+import { EditPostForm } from "@/modules/post/presentation/components/edit-post-form";
+import { ReplaceOriginalForm } from "@/modules/post/presentation/components/replace-original-form";
 
 export default async function EditPostPage({
   params,

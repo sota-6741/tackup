@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 import { isDevSignInEnabled } from "@/di/auth";
 import { parseReturnPath } from "@/modules/auth/domain/return-path";
-import { DevSignInButton } from "@/modules/auth/presentation/dev-sign-in-button";
-import { getSession } from "@/modules/auth/presentation/session";
-import { SignInButton } from "@/modules/auth/presentation/sign-in-button";
+import { DevSignInButton } from "@/modules/auth/presentation/components/dev-sign-in-button";
+import { SignInButton } from "@/modules/auth/presentation/components/sign-in-button";
+import { getSession } from "@/modules/auth/presentation/utils/session";
 
 export default async function SignInPage({
   searchParams,

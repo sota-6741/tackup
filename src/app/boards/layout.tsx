@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { listMyBoards } from "@/di/board";
-import { getSession } from "@/modules/auth/presentation/session";
-import { BoardSidebar } from "@/modules/board/presentation/board-sidebar";
+import { getSession } from "@/modules/auth/presentation/utils/session";
+import { BoardSidebar } from "@/modules/board/presentation/components/board-sidebar";
 import {
   SidebarInset,
   SidebarProvider,

@@ -211,7 +211,7 @@ src/app/boards/layout.tsx                    [Server] getSession、listMyBoards
 ```
 src/app/boards/new/page.tsx                  [Server] 見出しと CreateBoardForm を並べる
 └ CreateBoardForm                            [Client] modules/board/presentation
-   └ createBoardAction                       [Server Action] modules/board/presentation/actions.ts
+   └ createBoardAction                       [Server Action] modules/board/presentation/actions/board-actions.ts
 ```
 
 ---

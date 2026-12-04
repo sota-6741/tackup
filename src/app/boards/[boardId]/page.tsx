@@ -1,10 +1,10 @@
 import { notFound, redirect } from "next/navigation";
 import { getBoard } from "@/di/board";
 import { listBoardPosts } from "@/di/post";
-import { getSession } from "@/modules/auth/presentation/session";
-import { BoardHeader } from "@/modules/board/presentation/board-header";
-import { RememberLastBoard } from "@/modules/board/presentation/remember-last-board";
-import { PostBoard } from "@/modules/post/presentation/post-board";
+import { getSession } from "@/modules/auth/presentation/utils/session";
+import { BoardHeader } from "@/modules/board/presentation/components/board-header";
+import { RememberLastBoard } from "@/modules/board/presentation/components/remember-last-board";
+import { PostBoard } from "@/modules/post/presentation/components/post-board";
 
 export default async function BoardPage({
   params,

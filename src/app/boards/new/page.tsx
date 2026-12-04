@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { getSession } from "@/modules/auth/presentation/session";
-import { CreateBoardForm } from "@/modules/board/presentation/create-board-form";
+import { getSession } from "@/modules/auth/presentation/utils/session";
+import { CreateBoardForm } from "@/modules/board/presentation/components/create-board-form";
 
 export default async function NewBoardPage() {
   const session = await getSession();
