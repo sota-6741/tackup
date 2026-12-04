@@ -2,7 +2,6 @@ import { expect, test } from "vitest";
 import type { Role } from "@/modules/board/domain/board-member";
 import { makeInMemoryBoardRepository } from "@/modules/board/testing/in-memory-board-repository";
 import { makeInMemoryUnitOfWork } from "@/shared/testing/in-memory-unit-of-work";
-import { makeCheckBoardAccess } from "./check-board-access";
 import { makeReissueInviteToken } from "./reissue-invite-token";
 
 async function setup({
@@ -15,7 +14,6 @@ async function setup({
   const { repository, members, inviteTokens } = makeInMemoryBoardRepository();
   const reissueInviteToken = makeReissueInviteToken({
     unitOfWork: makeInMemoryUnitOfWork({ boardRepository: repository }),
-    checkBoardAccess: makeCheckBoardAccess({ boardRepository: repository }),
     generateInviteToken: () => "token-new",
     appBaseUrl: "https://tackup.example.com",
   });

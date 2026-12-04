@@ -2,11 +2,17 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createBoard, getBoard, reissueInviteToken } from "@/di/board";
+import {
+  createBoard,
+  getBoard,
+  reissueInviteToken,
+  updateBoardSettings,
+} from "@/di/board";
 import { getSession } from "@/modules/auth/presentation/session";
 import type { CreateBoardResult } from "@/modules/board/application/create-board";
 import type { GetBoardResult } from "@/modules/board/application/get-board";
 import type { ReissueInviteTokenResult } from "@/modules/board/application/reissue-invite-token";
+import type { UpdateBoardSettingsResult } from "@/modules/board/application/update-board-settings";
 import { BOARD_NAME_MAX_LENGTH } from "@/modules/board/domain/board";
 import type { RateLimited } from "@/shared/domain/rate-limiter";
 import type {
@@ -139,4 +145,83 @@ export async function getCurrentInviteUrlAction(
     };
   }
   return { ok: true, inviteUrl: result.inviteUrl };
+}
+
+export type UpdateBoardSettingsState = {
+  /** 掲示板名の決まりに合わないとき。名前の欄に出す。 */
+  nameError: string | null;
+  /** そのほかの失敗。保存のボタンの近くに出す。 */
+  error: string | null;
+  saved: boolean;
+  values: { name: string; isPublic: boolean };
+};
+
+const SAVE_FAILED = "保存できませんでした。画面を読み込み直してください。";
+
+const UPDATE_BOARD_SETTINGS_ERROR_MESSAGES: Record<
+  ActionFailureReason<UpdateBoardSettingsResult>,
+  string
+> = {
+  invalid_input: SAVE_FAILED,
+  rate_limited: RATE_LIMITED_MESSAGE,
+  board_not_found: SAVE_FAILED,
+  forbidden: SAVE_FAILED,
+  name_empty: CREATE_BOARD_ERROR_MESSAGES.name_empty,
+  name_too_long: CREATE_BOARD_ERROR_MESSAGES.name_too_long,
+};
+
+const NAME_ERRORS = new Set(["name_empty", "name_too_long"]);
+
+/** `boardId` は、フォームの側で `bind` して渡す。 */
+export async function updateBoardSettingsAction(
+  boardId: unknown,
+  _previousState: UpdateBoardSettingsState,
+  formData: FormData,
+): Promise<UpdateBoardSettingsState> {
+  const session = await getSession();
+  if (!session) redirect("/sign-in");
+
+  const nameValue = formData.get("name");
+  const name = typeof nameValue === "string" ? nameValue : "";
+  const visibility = formData.get("visibility");
+  const isPublic = visibility === "public";
+  const values = { name, isPublic };
+  // 値がないときに非公開として保存すると、公開の掲示板の招待リンクが黙って使えなくなる。
+  if (
+    typeof boardId !== "string" ||
+    (visibility !== "public" && visibility !== "private")
+  ) {
+    return {
+      nameError: null,
+      error: UPDATE_BOARD_SETTINGS_ERROR_MESSAGES.invalid_input,
+      saved: false,
+      values,
+    };
+  }
+
+  const result = await updateBoardSettings({
+    boardId,
+    userId: session.user.id,
+    name,
+    isPublic,
+  });
+  if (!result.ok) {
+    const message = UPDATE_BOARD_SETTINGS_ERROR_MESSAGES[result.reason];
+    const isNameError = NAME_ERRORS.has(result.reason);
+    return {
+      nameError: isNameError ? message : null,
+      error: isNameError ? null : message,
+      saved: false,
+      values,
+    };
+  }
+
+  // サイドバーと掲示板ボードの見出しに掲示板名が出るので、/boards の下をすべて読み込み直させる。
+  revalidatePath("/boards", "layout");
+  return {
+    nameError: null,
+    error: null,
+    saved: true,
+    values: { name: result.board.name, isPublic: result.board.isPublic },
+  };
 }

@@ -264,3 +264,36 @@ test.each([
 ])("%s で探しても、エラーにならず null を返す", async (_, token) => {
   expect(await repository.findByActiveInviteToken(token)).toBeNull();
 });
+
+test("掲示板名と公開設定を書き換えると、書き換えたあとの掲示板を返す", async () => {
+  const created = await repository.create({
+    name: "中野のボード",
+    isPublic: false,
+  });
+
+  const updated = await repository.update({
+    id: created.id,
+    name: "中野区のボード",
+    isPublic: true,
+  });
+
+  expect(updated).toMatchObject({
+    id: created.id,
+    name: "中野区のボード",
+    isPublic: true,
+  });
+  expect(await repository.findById(created.id)).toEqual(updated);
+});
+
+test("ない掲示板や、UUID でない ID を書き換えようとすると null を返す", async () => {
+  expect(
+    await repository.update({
+      id: "00000000-0000-4000-8000-000000000000",
+      name: "x",
+      isPublic: true,
+    }),
+  ).toBeNull();
+  expect(
+    await repository.update({ id: "not-a-uuid", name: "x", isPublic: true }),
+  ).toBeNull();
+});

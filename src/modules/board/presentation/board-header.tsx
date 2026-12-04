@@ -4,6 +4,7 @@ import {
   ListIcon,
   LockIcon,
   PlusIcon,
+  SettingsIcon,
 } from "lucide-react";
 import Link from "next/link";
 import type { Role } from "@/modules/board/domain/board-member";
@@ -59,6 +60,15 @@ export function BoardHeader({
             <ClipboardCheckIcon />
             撤去タスク
           </Link>
+          {memberRole === "admin" && (
+            <Link
+              href={`/boards/${boardId}/settings`}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              <SettingsIcon />
+              掲示板設定
+            </Link>
+          )}
           <Link
             href={`/boards/${boardId}/posts/new`}
             className={buttonVariants()}

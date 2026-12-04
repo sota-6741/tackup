@@ -7,6 +7,12 @@ export type CreateBoardData = {
   isPublic: boolean;
 };
 
+export type UpdateBoardData = {
+  id: string;
+  name: string;
+  isPublic: boolean;
+};
+
 export type AddMemberData = {
   boardId: string;
   userId: string;
@@ -20,6 +26,8 @@ export type AddInviteTokenData = {
 
 export interface BoardRepository {
   create(data: CreateBoardData): Promise<Board>;
+  /** 掲示板名と公開設定を書き換える。掲示板がなければ `null`。 */
+  update(data: UpdateBoardData): Promise<Board | null>;
   addMember(data: AddMemberData): Promise<void>;
   addInviteToken(data: AddInviteTokenData): Promise<void>;
   findById(boardId: string): Promise<Board | null>;

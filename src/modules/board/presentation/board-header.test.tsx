@@ -104,3 +104,25 @@ test("掲示物登録・撤去タスク・掲示物一覧の画面へのリン�
     "/boards/board-1/posts",
   );
 });
+
+test.each([
+  ["admin", "表示する", true],
+  ["poster", "表示しない", false],
+] as const)("%s には掲示板設定へのリンクを%s", (memberRole, _, shown) => {
+  render(
+    <BoardHeader
+      boardId="board-1"
+      name="中野のボード"
+      isPublic={false}
+      memberRole={memberRole}
+      inviteUrl={null}
+    />,
+  );
+
+  const link = screen.queryByRole("link", { name: "掲示板設定" });
+  if (shown) {
+    expect(link).toHaveAttribute("href", "/boards/board-1/settings");
+  } else {
+    expect(link).not.toBeInTheDocument();
+  }
+});

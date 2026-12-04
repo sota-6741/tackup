@@ -5,6 +5,7 @@ import type {
   AddMemberData,
   BoardRepository,
   CreateBoardData,
+  UpdateBoardData,
 } from "@/modules/board/domain/board-repository";
 import type { InviteToken } from "@/modules/board/domain/invite-token";
 
@@ -23,6 +24,19 @@ export function makeInMemoryBoardRepository() {
     };
     boards.push(board);
     return board;
+  }
+
+  async function update({
+    id,
+    name,
+    isPublic,
+  }: UpdateBoardData): Promise<Board | null> {
+    // Drizzle の実装と同じく、書き換えたあとの新しいオブジェクトを返す。前に読んだオブジェクトは変えない。
+    const index = boards.findIndex((item) => item.id === id);
+    if (index === -1) return null;
+    const updated = { ...boards[index], name, isPublic, updatedAt: new Date() };
+    boards[index] = updated;
+    return updated;
   }
 
   async function addMember(data: AddMemberData): Promise<void> {
@@ -96,6 +110,7 @@ export function makeInMemoryBoardRepository() {
 
   const repository: BoardRepository = {
     create,
+    update,
     addMember,
     addInviteToken,
     findById,
