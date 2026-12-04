@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { listPublicBoardPosts } from "@/di/post";
-import { PostBoard } from "@/modules/post/presentation/post-board";
+import { PostBoard } from "@/modules/post/presentation/components/post-board";
 
 /** 招待リンクを知っている人だけが開けるページなので、検索エンジンには載せない。 */
 export const metadata: Metadata = { robots: { index: false, follow: false } };

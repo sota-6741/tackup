@@ -1,11 +1,13 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
-import { updatePostAction } from "./actions";
+import { updatePostAction } from "@/modules/post/presentation/actions/post-actions";
 import { EditPostForm } from "./edit-post-form";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
-vi.mock("./actions", () => ({ updatePostAction: vi.fn() }));
+vi.mock("@/modules/post/presentation/actions/post-actions", () => ({
+  updatePostAction: vi.fn(),
+}));
 
 beforeEach(() => {
   push.mockReset();

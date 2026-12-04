@@ -6,10 +6,12 @@ import {
   within,
 } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
-import { removePostAction } from "./actions";
+import { removePostAction } from "@/modules/post/presentation/actions/post-actions";
 import { RemovePostButton } from "./remove-post-button";
 
-vi.mock("./actions", () => ({ removePostAction: vi.fn() }));
+vi.mock("@/modules/post/presentation/actions/post-actions", () => ({
+  removePostAction: vi.fn(),
+}));
 
 beforeEach(() => {
   vi.mocked(removePostAction).mockReset();

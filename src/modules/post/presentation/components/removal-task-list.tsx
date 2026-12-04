@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { RemovalTaskView } from "@/modules/post/application/list-removal-tasks";
+import { formatOverdue } from "@/modules/post/presentation/utils/format-overdue";
 import { buttonVariants } from "@/shared/presentation/components/ui/button";
-import { formatOverdue } from "./format-overdue";
 import { LocalDateTime } from "./local-date-time";
 import { RemovePostButton } from "./remove-post-button";
 

@@ -3,23 +3,33 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import {
   createReplacementUploadUrlsAction,
   replaceOriginalAction,
-} from "./actions";
-import { createThumbnail } from "./create-thumbnail";
+} from "@/modules/post/presentation/actions/post-actions";
+import { createThumbnail } from "@/modules/post/presentation/utils/create-thumbnail";
+import {
+  UPLOAD_FAILED_MESSAGE,
+  uploadFile,
+} from "@/modules/post/presentation/utils/upload-file";
 import { ReplaceOriginalForm } from "./replace-original-form";
-import { UPLOAD_FAILED_MESSAGE, uploadFile } from "./upload-file";
 
 const refresh = vi.fn();
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
-vi.mock("./actions", () => ({
+vi.mock("@/modules/post/presentation/actions/post-actions", () => ({
   createReplacementUploadUrlsAction: vi.fn(),
   replaceOriginalAction: vi.fn(),
 }));
-vi.mock("./create-thumbnail", () => ({ createThumbnail: vi.fn() }));
-vi.mock("./upload-file", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./upload-file")>()),
-  uploadFile: vi.fn(),
+vi.mock("@/modules/post/presentation/utils/create-thumbnail", () => ({
+  createThumbnail: vi.fn(),
 }));
+vi.mock(
+  "@/modules/post/presentation/utils/upload-file",
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("@/modules/post/presentation/utils/upload-file")
+    >()),
+    uploadFile: vi.fn(),
+  }),
+);
 
 const png = new File(["png"], "新しいポスター.png", { type: "image/png" });
 const thumbnailBlob = new Blob(["thumbnail"], { type: "image/webp" });

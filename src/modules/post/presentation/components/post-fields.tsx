@@ -7,12 +7,12 @@ import {
   parsePostTitle,
   parsePublishPeriod,
 } from "@/modules/post/domain/post";
+import { datetimeLocalToIso } from "@/modules/post/presentation/utils/datetime-local";
+import { POST_INPUT_ERROR_MESSAGES } from "@/modules/post/presentation/utils/post-messages";
 import { Checkbox } from "@/shared/presentation/components/ui/checkbox";
 import { Input } from "@/shared/presentation/components/ui/input";
 import { Label } from "@/shared/presentation/components/ui/label";
 import { Textarea } from "@/shared/presentation/components/ui/textarea";
-import { datetimeLocalToIso } from "./datetime-local";
-import { POST_INPUT_ERROR_MESSAGES } from "./post-messages";
 
 /** 掲示期間は `<input type="datetime-local">` の値（その端末のタイムゾーン）のまま持つ。 */
 export type PostFieldValues = {

@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getBoard } from "@/di/board";
 import { listRemovalTasks } from "@/di/post";
 import { getSession } from "@/modules/auth/presentation/session";
-import { RemovalTaskList } from "@/modules/post/presentation/removal-task-list";
+import { RemovalTaskList } from "@/modules/post/presentation/components/removal-task-list";
 
 export default async function RemovalTasksPage({
   params,

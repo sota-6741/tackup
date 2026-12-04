@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getBoard } from "@/di/board";
 import { listPosts } from "@/di/post";
 import { getSession } from "@/modules/auth/presentation/session";
-import { PostList } from "@/modules/post/presentation/post-list";
+import { PostList } from "@/modules/post/presentation/components/post-list";
 
 export default async function PostListPage({
   params,

@@ -4,7 +4,10 @@ import {
   type CreateThumbnailResult,
   THUMBNAIL_LONG_SIDE,
 } from "@/modules/post/domain/thumbnail";
-import { loadPdfjs, PDF_DOCUMENT_OPTIONS } from "./pdfjs";
+import {
+  loadPdfjs,
+  PDF_DOCUMENT_OPTIONS,
+} from "@/modules/post/presentation/lib/pdfjs";
 import { createCanvas, encodeThumbnail } from "./thumbnail-canvas";
 
 /** PDF は拡大しても粗くならないので、小さいページも長辺が 800px になるよう拡大する。 */

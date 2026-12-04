@@ -3,21 +3,27 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { POST_TITLE_MAX_LENGTH } from "@/modules/post/domain/post";
-import { Button } from "@/shared/presentation/components/ui/button";
-import { createUploadUrlsAction, registerPostAction } from "./actions";
-import { toDatetimeLocalValue } from "./datetime-local";
 import {
-  OriginalFileField,
+  createUploadUrlsAction,
+  registerPostAction,
+} from "@/modules/post/presentation/actions/post-actions";
+import {
   type Thumbnail,
   useOriginalFile,
-} from "./original-file-field";
+} from "@/modules/post/presentation/hooks/use-original-file";
+import { toDatetimeLocalValue } from "@/modules/post/presentation/utils/datetime-local";
+import {
+  UPLOAD_FAILED_MESSAGE,
+  uploadFile,
+} from "@/modules/post/presentation/utils/upload-file";
+import { Button } from "@/shared/presentation/components/ui/button";
+import { OriginalFileField } from "./original-file-field";
 import {
   EMPTY_POST_FIELD_VALUES,
   type ParsedPostFields,
   PostFields,
   parsePostFields,
 } from "./post-fields";
-import { UPLOAD_FAILED_MESSAGE, uploadFile } from "./upload-file";
 
 function titleFromFileName(name: string): string {
   return name.replace(/\.[^.]+$/, "").slice(0, POST_TITLE_MAX_LENGTH);

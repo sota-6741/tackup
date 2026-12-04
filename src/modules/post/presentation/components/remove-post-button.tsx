@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { removePostAction } from "@/modules/post/presentation/actions/post-actions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,7 +14,6 @@ import {
   AlertDialogTrigger,
 } from "@/shared/presentation/components/ui/alert-dialog";
 import { Button } from "@/shared/presentation/components/ui/button";
-import { removePostAction } from "./actions";
 
 /** 撤去済みは元に戻せないので、確認してから記録する。成功すると一覧が読み込み直され、撤去タスクではこの行が消え、掲示物一覧では状態が撤去済みに変わる。 */
 export function RemovePostButton({

@@ -2,17 +2,20 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Button } from "@/shared/presentation/components/ui/button";
 import {
   createReplacementUploadUrlsAction,
   replaceOriginalAction,
-} from "./actions";
+} from "@/modules/post/presentation/actions/post-actions";
 import {
-  OriginalFileField,
   type Thumbnail,
   useOriginalFile,
-} from "./original-file-field";
-import { UPLOAD_FAILED_MESSAGE, uploadFile } from "./upload-file";
+} from "@/modules/post/presentation/hooks/use-original-file";
+import {
+  UPLOAD_FAILED_MESSAGE,
+  uploadFile,
+} from "@/modules/post/presentation/utils/upload-file";
+import { Button } from "@/shared/presentation/components/ui/button";
+import { OriginalFileField } from "./original-file-field";
 
 type Message = { kind: "error" | "done"; text: string };
 

@@ -22,13 +22,13 @@ import type { RemovePostResult } from "@/modules/post/application/remove-post";
 import type { ReplaceOriginalResult } from "@/modules/post/application/replace-original";
 import type { UpdatePostResult } from "@/modules/post/application/update-post";
 import { ORIGINAL_FILE_MAX_SIZE } from "@/modules/post/domain/original-file";
+import { POST_INPUT_ERROR_MESSAGES } from "@/modules/post/presentation/utils/post-messages";
 import type { RateLimited } from "@/shared/domain/rate-limiter";
 import type {
   ActionFailureReason,
   ActionResult,
 } from "@/shared/presentation/lib/action-result";
 import { RATE_LIMITED_MESSAGE } from "@/shared/presentation/lib/messages";
-import { POST_INPUT_ERROR_MESSAGES } from "./post-messages";
 
 const MAX_SIZE_MB = ORIGINAL_FILE_MAX_SIZE / 1024 / 1024;
 const UNEXPECTED_INPUT =

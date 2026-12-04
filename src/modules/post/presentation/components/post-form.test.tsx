@@ -1,22 +1,32 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { createUploadUrlsAction, registerPostAction } from "./actions";
-import { createThumbnail } from "./create-thumbnail";
+import {
+  createUploadUrlsAction,
+  registerPostAction,
+} from "@/modules/post/presentation/actions/post-actions";
+import { createThumbnail } from "@/modules/post/presentation/utils/create-thumbnail";
+import { uploadFile } from "@/modules/post/presentation/utils/upload-file";
 import { PostForm } from "./post-form";
-import { uploadFile } from "./upload-file";
 
 const push = vi.fn();
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
-vi.mock("./actions", () => ({
+vi.mock("@/modules/post/presentation/actions/post-actions", () => ({
   createUploadUrlsAction: vi.fn(),
   registerPostAction: vi.fn(),
 }));
-vi.mock("./create-thumbnail", () => ({ createThumbnail: vi.fn() }));
-vi.mock("./upload-file", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./upload-file")>()),
-  uploadFile: vi.fn(),
+vi.mock("@/modules/post/presentation/utils/create-thumbnail", () => ({
+  createThumbnail: vi.fn(),
 }));
+vi.mock(
+  "@/modules/post/presentation/utils/upload-file",
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("@/modules/post/presentation/utils/upload-file")
+    >()),
+    uploadFile: vi.fn(),
+  }),
+);
 
 const pdf = new File(["%PDF-1.7"], "夏祭りのお知らせ.pdf", {
   type: "application/pdf",

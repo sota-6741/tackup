@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { getPostDetail, recordPostView } from "@/di/post";
 import { signInPath } from "@/modules/auth/domain/return-path";
 import { getSession } from "@/modules/auth/presentation/session";
-import { PostDetail } from "@/modules/post/presentation/post-detail";
+import { PostDetail } from "@/modules/post/presentation/components/post-detail";
 
 /** QR コードや掲示板ボードから開くページなので、検索エンジンには載せない。 */
 export const metadata: Metadata = { robots: { index: false, follow: false } };

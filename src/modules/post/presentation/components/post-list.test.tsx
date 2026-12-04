@@ -3,7 +3,9 @@ import { expect, test, vi } from "vitest";
 import type { PostListItem } from "@/modules/post/application/list-posts";
 import { PostList } from "./post-list";
 
-vi.mock("./actions", () => ({ removePostAction: vi.fn() }));
+vi.mock("@/modules/post/presentation/actions/post-actions", () => ({
+  removePostAction: vi.fn(),
+}));
 
 function postListItem(overrides: Partial<PostListItem>): PostListItem {
   return {

@@ -2,7 +2,9 @@ import { render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { RemovalTaskList } from "./removal-task-list";
 
-vi.mock("./actions", () => ({ removePostAction: vi.fn() }));
+vi.mock("@/modules/post/presentation/actions/post-actions", () => ({
+  removePostAction: vi.fn(),
+}));
 
 const task = {
   publicId: "public-1",
