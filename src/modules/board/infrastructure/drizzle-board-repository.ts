@@ -9,6 +9,7 @@ import type {
   UpdateBoardData,
 } from "@/modules/board/domain/board-repository";
 import type { InviteToken } from "@/modules/board/domain/invite-token";
+import { post } from "@/modules/post/infrastructure/schema";
 import { withSafeDatabaseErrors } from "@/shared/infrastructure/database-error";
 import type { DbExecutor } from "@/shared/infrastructure/db";
 import { board, boardMember, inviteToken } from "./schema";
@@ -42,6 +43,21 @@ export function makeDrizzleBoardRepository(db: DbExecutor): BoardRepository {
       .where(eq(board.id, id))
       .returning();
     return updated ?? null;
+  }
+
+  async function deleteBoard(boardId: string): Promise<void> {
+    if (!isUuid(boardId)) return;
+    await db.delete(board).where(eq(board.id, boardId));
+  }
+
+  async function hasPosts(boardId: string): Promise<boolean> {
+    if (!isUuid(boardId)) return false;
+    const [found] = await db
+      .select({ id: post.id })
+      .from(post)
+      .where(eq(post.boardId, boardId))
+      .limit(1);
+    return found !== undefined;
   }
 
   async function addMember(data: AddMemberData): Promise<void> {
@@ -130,6 +146,8 @@ export function makeDrizzleBoardRepository(db: DbExecutor): BoardRepository {
   return withSafeDatabaseErrors({
     create,
     update,
+    delete: deleteBoard,
+    hasPosts,
     addMember,
     addInviteToken,
     findById,

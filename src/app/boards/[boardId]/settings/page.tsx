@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getBoard } from "@/di/board";
 import { getSession } from "@/modules/auth/presentation/session";
 import { BoardSettingsForm } from "@/modules/board/presentation/board-settings-form";
+import { DeleteBoardSection } from "@/modules/board/presentation/delete-board-section";
 
 export default async function BoardSettingsPage({
   params,
@@ -32,6 +33,7 @@ export default async function BoardSettingsPage({
         name={board.name}
         isPublic={board.isPublic}
       />
+      <DeleteBoardSection boardId={board.id} name={board.name} />
     </div>
   );
 }
